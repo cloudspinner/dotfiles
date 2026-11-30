@@ -241,6 +241,12 @@ in
       set -g set-clipboard external
       set -s extended-keys on
       set -as terminal-features "xterm*:extkeys"
+
+      # mosh (1.4.0, e.g. on ChromeOS/Debian) silently drops OSC 52 when the
+      # selection parameter is empty, which is what tmux sends by default.
+      # Always target the clipboard ("c"); Blink accepts this form too.
+      # Keep %p1 in the string: newer tmux/ncurses emit nothing if it is unused.
+      set -as terminal-overrides ',*:Ms=\E]52;c%p1%s;%p2%s\007'
     '';
   };
 
